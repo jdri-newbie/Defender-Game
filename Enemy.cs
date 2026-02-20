@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     public float attackInterval = 1f;
     float attackTimer = 0f;
     public float speedPerLevel = 0.2f;
+    public int price = 1; // number of crystals given when destroyed
 
 
     private void Start()
@@ -57,9 +58,15 @@ public class Enemy : MonoBehaviour
 
         if (health <= 0)
         {
-            Destroy(gameObject);
+            Die();
         }
     }
 
+    // New method: handle death and give crystals
+    public void Die()
+    {
+        Corn.singleton.AddCrystals(price); // give crystals to the player
+        Destroy(gameObject); // destroy the enemy
+    }
 
 }
